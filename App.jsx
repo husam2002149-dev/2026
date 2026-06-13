@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import { PARTICIPANTS, MATCHES, FLAGS, GC, isLocked, getTimeLeft, calcPoints, doExport } from "./data.js";
 
 const API = "/api";
@@ -203,7 +204,7 @@ function AdminTab({ results, syncStatus, onSaveResult, onRefreshSync }) {
             <div style={{color:"#334155",fontSize:10,marginTop:2}}>
               {syncStatus?.autoEnabled
                 ? (syncStatus.lastSynced?`آخر تحديث: ${new Date(syncStatus.lastSynced).toLocaleTimeString("ar")}`:"لم يتم التحديث بعد")
-                : "أضف FOOTBALL_API_KEY لتفعيل النتائج التلقائية"}
+                : "أضف FOOTBALL_API_KEY لتفع��ل النتائج التلقائية"}
             </div>
           </div>
           <button onClick={onRefreshSync} style={{background:"#1e293b",border:"none",color:"#64748b",fontSize:11,padding:"5px 10px",borderRadius:7,cursor:"pointer"}}>
@@ -451,6 +452,7 @@ export default function App() {
           {toast.msg}
         </div>
       )}
+      <SpeedInsights />
     </div>
   );
 }
